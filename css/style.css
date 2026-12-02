@@ -8,50 +8,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-header {
-    background-color: #4B2E20;
-    color: #FFFDF9;
-    padding: 15px 5%;
-    display: flex;
-    justify-content: space-between;
-}
-
-.myweblogo {
-    display: flex;
-    align-items: center;
-}
-
-.myweblogo img{
-    width: 45px;
-    height: 45px;
-}
-
-.myweblogo h2{
-    font-family: 'Poppins', sans-serif;
-    margin-left: 10px;
-}
-
-nav ul {
-    list-style-type: none;
-    margin: 15px 0 0 0;
-    padding: 0;
-}
-
-nav li {
-    display: inline;
-    margin-right: 20px;
-}
-
-nav a {
-    color: #FFFDF9;
-    font-family: Arial, sans-serif;
-    text-decoration: none;
-}
-
-nav a:hover {
-    color:  #D8BFA3;
-}
-
 /* Homepage/index css */
 .hero { 
     display: flex;
@@ -198,41 +154,4 @@ footer {
         flex-direction: column;
         gap: 20px;
     }
-}
-
-/* This is a single-line comment */
-
-.menu-hero {
-    background-color: #F7F0E5;
-}
-
-.menu-hero-content {
-    max-width: 550px;
-    align-items: center;
-    padding: 20px 5%;
-    max-width: 100%;
-    line-height: 1.5;
-}
-
-.menu-hero-content h1, p {
-    text-align: center;
-}
-
-.submenu {
-    display: none;
-    padding: 10px 20px;
-}
-
-.submenu.active {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.menu-category button {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    text-align: left;
-    cursor: pointer;
 }

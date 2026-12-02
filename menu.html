@@ -5,7 +5,8 @@
     <meta name="viewpoint" comtent="width=device-width, initial-scale=1.0">
     <title>Cozy Cafe</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu_style.css">
+    <link rel="stylesheet" href="css/header&footerstyle.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,22 +36,23 @@
                 <p>Enjoy freshly prepared meal, delicios snacks, and comforting beverages made to brighten your day.</p>
             </div>
         </section>
-        <section class="main-menu">
+        <section class="menu_selection">
             <div class="menu-category">
                 <button onclick="toggleMenu('meals')">Meals</button>
-                <div class="submenu" id="meals">
-                    <div>
-                        <h3>Fried Chicken</h3>
-                    </div>
-                    <div>
-                        <h3>Rice</h3>
-                    </div>
-                    <div>
-                        <h3>Sweet Spaghetti</h3>
-                    </div>
-                </div>
+                <div class="submenu" id="meals"></div>
+
+                <button onclick="toggleMenu('beverages')">Beverage</button>
+                <div class="submenu" id="beverages"></div>
+                
+                <button onclick="toggleMenu('snacks')">Snacks</button>
+                <div class="submenu" id="snacks"></div>
             </div>
         </section>
     </main>
+    <footer>
+        <p>Contact us: cozycafe@example.com</p>
+        <p>&copy; 2026 Cozy Cafe. All Rights Reserved.</p>
+        <p>Developed by Randylle Angelo Nanale</p>
+    </footer>
     <script src="javascript/script.js"></script>
 </body>

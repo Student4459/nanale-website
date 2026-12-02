@@ -12,3 +12,36 @@ function toggleMenu(menuId) {
         selectedMenus.classList.add("active");
     }
 }
+
+async function loadMenu() {
+    const response = await fetch("data.json");
+    const menuItems = await response.json();
+
+    displayMenu(menuItems);
+}
+
+function displayMenu(menuItems) {
+    for (let category in menuItems) {
+        const container = document.getElementById(category);
+
+        menuItems[category].forEach(item => {
+            const itemDiv = document.createElement("div");
+
+            itemDiv.classList.add("menu-item")
+
+            itemDiv.innerHTML = `
+                <img src="${item.image}" alt="${item.name}">
+
+                <div class="item-content">
+                    <h3 class="item-name">${item.name}</h3>
+                    <p class="item-details">${item.details}</p>
+                    <p class="item-price">₱${item.price.toFixed(2)}</p>
+                </div>
+            `;
+
+            container.appendChild(itemDiv);
+        });
+    }
+}
+
+loadMenu();
