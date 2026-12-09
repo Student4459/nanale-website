@@ -85,3 +85,29 @@ button:hover {
         grid-template-columns: 1fr;
     }
 }
+
+#menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, mixmax(200px, 1fr));
+    gap: 15px;
+}
+
+#menu-container h3 {
+    grid-column: 1 / -1;
+    text-transform: capitalize;
+    margin-top: 15px;
+}
+
+.pos-menu-items {
+    padding: 15px;
+    border: 1px solid #D8BFA3;
+    border-radius: 8px;
+}
+
+.pos-menu-items h4 {
+    margin-bottom: 8px;
+}
+
+.pos-menu-items p {
+    margin-bottom: 8px;
+}
