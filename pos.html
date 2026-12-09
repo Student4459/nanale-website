@@ -5,7 +5,7 @@
     <meta name="viewpoint" comtent="width=device-width, initial-scale=1.0">
     <title>Cozy Cafe Pos</title>
 
-    <link rel="stylesheet" href="css/login-style.css">
+    <link rel="stylesheet" href="css/pos-style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,10 @@
             <input type="number" id="tableNumber" min="1">
 
             <label for="instructions">Special Instruction</label>
-            <textarea id="submit-order">Review and Submit Order</textarea>
+            <textarea id="submit-order"></textarea>
+
+            <h3>Total: ₱<span id="total-amount">0.00</span></h3>
+            <button id="submit-order">Review and Submit Order</button>
         </section>
 
         <script src="javascript/pos-script.js"></script>
