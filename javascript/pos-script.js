@@ -1,9 +1,12 @@
+let currentOrder = [];
+let menuData = {};
+
 const menu_container = document.getElementById("menu-container")
 
 async function loadMenu() {
     try {
         const response = await fetch("data.json");
-        const menuData = await response.json();
+        menuData = await response.json();
 
         displayMenu(menuData);
     } catch (error) {
@@ -17,7 +20,7 @@ function displayMenu(menuData) {
 
     for(let category in menuData) {
         const categoryTitle = document.createElement("h3")
-        categoryTitle.textContext = category;
+        categoryTitle.textContent = category;
 
         menu_container.appendChild(categoryTitle);
         menuData[category].forEach(item => {
@@ -28,11 +31,59 @@ function displayMenu(menuData) {
                 <h4>${item.name}</h4>
                 <p>${item.details}</p>
                 <p>₱${Number(item.price).toFixed(2)}</p>
-                <button>Add</button>
+                <button onclick="add_to_order(${item.id})">Add</button>
             `;
             menu_container.appendChild(menuItem);
         });
     }
+}
+
+function add_to_order(itemId) {
+    let selectedItem = null;
+
+    for (let category in menuData) {
+        selectedItem = menuData[category].find(item => item.id === itemId);
+        
+        if (selectedItem) {
+            break;
+        }
+    }
+
+    let exixtingItem = currentOrder.find(item => item.id === itemId);
+
+        if (exixtingItem) {
+            exixtingItem.quantiy++;
+        } else {
+            currentOrder.push({
+                ...selectedItem, quantiy: 1
+            });
+        }
+
+    displayOrder();
+
+}
+
+function displayOrder () {
+    const orderContainer = document.getElementById("order-container");
+    const totalAmount = document.getElementById("total-amount");
+
+    orderContainer.innerHTML = "";
+    let total = 0;
+
+    currentOrder.forEach(item => {
+        let subtotal = item.price * item.quantiy;
+        total += subtotal;
+
+        orderContainer.innerHTML += `
+            <div>
+                <h4>${item.name}</h4>
+                <p>₱${Number(item.price).toFixed(2)} x ${item.quantiy}</p>
+                <p>Subtotal: ₱${subtotal.toFixed(2)}</p>
+            </div>
+        `;
+    });
+    
+    totalAmount.textContent = total.toFixed(2);
 }
 
 loadMenu();
