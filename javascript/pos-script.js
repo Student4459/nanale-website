@@ -78,6 +78,12 @@ function displayOrder () {
             <div>
                 <h4>${item.name}</h4>
                 <p>₱${Number(item.price).toFixed(2)} x ${item.quantiy}</p>
+                <div class="quanlity-controls">
+                    <button onclick="changeQuantiy(${item.id}, -1)">-</button>
+                    <span>${item.quantiy}</span>
+                    <button onclick="changeQuantiy(${item.id}, 1)">+</button>
+                    <button onclick="removeItem(${item.id})">Remove</button>
+                </div>
                 <p>Subtotal: ₱${subtotal.toFixed(2)}</p>
             </div>
         `;
@@ -85,5 +91,26 @@ function displayOrder () {
     
     totalAmount.textContent = total.toFixed(2);
 }
+
+function changeQuantiy(itemId, amount) {
+    let selectedItem = currentOrder.find(item => item.id === itemId);
+
+    if (selectedItem) {
+        selectedItem.quantiy += amount;
+
+        if (selectedItem.quantiy <= 0) {
+            removeItem(itemId);
+            return;
+        }
+    }
+    displayOrder();
+}
+
+function removeItem(itemId) {
+    currentOrder = currentOrder.filter(item => item.id !== itemId);
+    displayOrder();
+}
+
+
 
 loadMenu();

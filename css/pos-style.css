@@ -111,3 +111,29 @@ button:hover {
 .pos-menu-items p {
     margin-bottom: 8px;
 }
+
+.order-item {
+    padding: 15px 0;
+    border-bottom:  1px solid #D8BFA3;
+}
+
+.order-item h4 {
+    margin-bottom: 5px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.quantity-controls button {
+    padding: 6px 12px;
+}
+
+.quantity-controls span {
+    min-width: 20px;
+    text-align: center;
+    font-weight: bold;
+}
