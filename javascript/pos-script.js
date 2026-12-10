@@ -155,3 +155,27 @@ document.getElementById("cancel-review").addEventListener("click", function() {
     reviewDialog.close();
 });
 
+document.getElementById("confirm-order").addEventListener("click", function() {
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    const newOrder = {
+        orderNumber: Date.now(),
+        table: document.getElementById("tableNumber").value,
+        instructions: document.getElementById("instructions").value,
+        item: currentOrder,
+        total: currentOrder.reduce((sum, item) => sum + item.price * item.quantity, 0),
+        status: "New"
+    };
+
+    orders.push(newOrder);
+    localStorage.setItem("orders", JSON.stringify(orders));
+    alert("Order submitted successfully!");
+
+    currentOrder = [];
+    displayOrder();
+
+    document.getElementById("tableNumber").value = "";
+    document.getElementById("instructions").value = "";
+    reviewDialog.close();
+
+});
