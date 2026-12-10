@@ -49,13 +49,13 @@ function add_to_order(itemId) {
         }
     }
 
-    let exixtingItem = currentOrder.find(item => item.id === itemId);
+    let existingItem = currentOrder.find(item => item.id === itemId);
 
-        if (exixtingItem) {
-            exixtingItem.quantiy++;
+        if (existingItem) {
+            existingItem.quantity++;
         } else {
             currentOrder.push({
-                ...selectedItem, quantiy: 1
+                ...selectedItem, quantity: 1
             });
         }
 
@@ -71,17 +71,17 @@ function displayOrder () {
     let total = 0;
 
     currentOrder.forEach(item => {
-        let subtotal = item.price * item.quantiy;
+        let subtotal = item.price * item.quantity;
         total += subtotal;
 
         orderContainer.innerHTML += `
             <div>
                 <h4>${item.name}</h4>
-                <p>₱${Number(item.price).toFixed(2)} x ${item.quantiy}</p>
-                <div class="quanlity-controls">
-                    <button onclick="changeQuantiy(${item.id}, -1)">-</button>
-                    <span>${item.quantiy}</span>
-                    <button onclick="changeQuantiy(${item.id}, 1)">+</button>
+                <p>₱${Number(item.price).toFixed(2)} x ${item.quantity}</p>
+                <div class="quantity-controls">
+                    <button onclick="changeQuantity(${item.id}, -1)">-</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="changeQuantity(${item.id}, 1)">+</button>
                     <button onclick="removeItem(${item.id})">Remove</button>
                 </div>
                 <p>Subtotal: ₱${subtotal.toFixed(2)}</p>
@@ -92,13 +92,15 @@ function displayOrder () {
     totalAmount.textContent = total.toFixed(2);
 }
 
-function changeQuantiy(itemId, amount) {
+loadMenu();
+
+function changeQuantity(itemId, amount) {
     let selectedItem = currentOrder.find(item => item.id === itemId);
 
     if (selectedItem) {
-        selectedItem.quantiy += amount;
+        selectedItem.quantity += amount;
 
-        if (selectedItem.quantiy <= 0) {
+        if (selectedItem.quantity <= 0) {
             removeItem(itemId);
             return;
         }
@@ -111,6 +113,45 @@ function removeItem(itemId) {
     displayOrder();
 }
 
+const reviewButton = document.getElementById("review-order");
+const reviewDialog = document.getElementById("review-dialog");
+const reviewDetails = document.getElementById("review-details");
 
+reviewButton.addEventListener("click", function() {
+    if (currentOrder.length === 0) {
+        alert("Please add items to your order first.");
+        return;
+    }
+    const tableNumber = document.getElementById("tableNumber").value;
+    const instructions = document.getElementById("instructions").value;
 
-loadMenu();
+    if (!tableNumber || Number(tableNumber) < 1) {
+        alert("Please enter a valid table number.");
+        return;
+    }
+    reviewDetails.innerHTML = `
+        <p><strong>Table:</strong> ${tableNumber}</p>
+        <p><strong>Special Instructions:</strong> ${instructions || "None"}</p>
+    `;
+    let total = 0;
+
+    currentOrder.forEach(item => {
+        let subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        reviewDetails.innerHTML += `
+            <div>
+                <p>${item.name} x ${item.quantity}</p>
+                <p>${subtotal.toFixed(2)}</p>
+            </div>
+        `;
+    });
+    document.getElementById("review-total").textContent = total.toFixed(2);
+    reviewDialog.showModal();
+
+});
+
+document.getElementById("cancel-review").addEventListener("click", function() {
+    reviewDialog.close();
+});
+

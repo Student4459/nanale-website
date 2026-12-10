@@ -137,3 +137,39 @@ button:hover {
     text-align: center;
     font-weight: bold;
 }
+
+dialog {
+    margin:  auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 450px;
+    border: none;
+    border-radius: 10px;
+    color: #2D2621;
+}
+
+dialog::backdrop {
+    background-color: black;
+}
+
+dialog h2 {
+    margin-bottom:  15px;
+}
+
+#review-details {
+    margin-bottom: 15px;
+}
+
+#review-details div {
+    padding: 10px 0;
+    border-bottom: 1px solid #D8BFA3;
+}
+
+#confirm-order {
+    margin-top: 15px;
+}
+
+#cancel-order {
+    margin-top: 15px;
+    background-color: #777;
+}

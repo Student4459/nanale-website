@@ -36,8 +36,18 @@
             <textarea id="instructions"></textarea>
 
             <h3>Total: ₱<span id="total-amount">0.00</span></h3>
-            <button id="submit-order">Review and Submit Order</button>
+            <button id="review-order">Review and Submit Order</button>
         </section>
+        <dialog id="review-dialog">
+            <h2>Review Order</h2>
+            <div id="review-details">
+
+            </div>
+            <h3>Total: ₱<span id="review-total">0.00</span></h3>
+
+            <button id="confirm-order">Confirm Order</button>
+            <button id="cancel-review">Go Back</button>
+        </dialog>
 
         <script src="javascript/pos-script.js"></script>
     </main>
