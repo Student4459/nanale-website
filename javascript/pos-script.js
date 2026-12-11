@@ -5,9 +5,15 @@ const menu_container = document.getElementById("menu-container")
 
 async function loadMenu() {
     try {
-        const response = await fetch("data.json");
-        menuData = await response.json();
-
+        const savedMenu = localStorage.getItem("menuData");
+        
+        if (savedMenu) {
+            menuData = JSON.parse(savedMenu);
+        } else {
+            const respose = await fetch("data.json");
+            menuData = await respose.json();
+        }
+        
         displayMenu(menuData);
     } catch (error) {
         console.error("Error loding menu:", error);

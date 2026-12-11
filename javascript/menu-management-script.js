@@ -1,9 +1,11 @@
 let menuData = {};
 
 async function loadMenu() {
-    menuData = JSON.parse(localStorage.getItem(menuData));
+    savedMenu = JSON.parse(localStorage.getItem(menuData));
 
-    if (!menuData) {
+    if (savedMenu) {
+        menuData = JSON.parse(savedMenu);
+    } else {
         const respose = await fetch("data.json");
         menuData = await respose.json();
     }
@@ -50,6 +52,7 @@ document.getElementById("menuForm").addEventListener("submit", function(event) {
         });
         localStorage.setItem("menuData", JSON.stringify(menuData));
         document.getElementById("menuForm").reset();
+        alert("Item added!")
         displayMenu();
     };
     reader.readAsDataURL(imageFile);
