@@ -14,26 +14,33 @@ function toggleMenu(menuId) {
 }
 
 async function loadMenu() {
-    let menuItems;
-    const savedMenu = localStorage.getItem("menuData");
+    const respose = await fetch("data.json");
+    const originalMenu = await respose.json();
+    const savedMenu = JSON.parse(localStorage.getItem("menuData")) || {};
         
-        if (savedMenu) {
-            menuItems = JSON.parse(savedMenu);
-        } else {
-            const respose = await fetch("data.json");
-            menuItems = await respose.json();
+        for (let category in savedMenu) {
+            const key = category.toLowerCase();
+
+            if (!originalMenu[key]) originalMenu[key] = [];
+                
+            savedMenu[category].forEach(item => {
+                if (!originalMenu[key].some(existing => existing.id === item.id)) {
+                    originalMenu[key].push(item);
+                }
+            });
         }
 
-    displayMenu(menuItems);
+    displayMenu(originalMenu);
 }
 
 function displayMenu(menuItems) {
     for (let category in menuItems) {
-        const container = document.getElementById(category);
+        const container = document.getElementById(category.toLowerCase());
+
+        container.innerHTML = "";
 
         menuItems[category].forEach(item => {
             const itemDiv = document.createElement("div");
-
             itemDiv.classList.add("menu-item")
 
             itemDiv.innerHTML = `

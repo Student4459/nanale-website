@@ -1,15 +1,24 @@
 let menuData = {};
 
 async function loadMenu() {
-    savedMenu = JSON.parse(localStorage.getItem(menuData));
+    const respose = await fetch("data.json");
+    menuData = await respose.json();
 
-    if (savedMenu) {
-        menuData = JSON.parse(savedMenu);
-    } else {
-        const respose = await fetch("data.json");
-        menuData = await respose.json();
+    const savedMenu = JSON.parse(localStorage.getItem("menuData")) || {};
+
+    for (let category in savedMenu) {
+        const key = category.toLowerCase();
+
+        if (!menuData[key]) menuData[key] = [];
+
+        savedMenu[category].forEach(item => {
+            if (!menuData[key].some(existing => existing.id === item.id)) {
+                menuData[key].push(item);
+            }
+        });
     }
-    
+    localStorage.setItem("menuData", JSON.stringify(menuData));
+    displayMenu();
 }
 
 function displayMenu() {
@@ -19,10 +28,10 @@ function displayMenu() {
     for (let category in menuData) {
         container.innerHTML += `<h3>${category}</h3>`;
 
-        menuData[category].array.forEach(item => {
+        menuData[category].forEach(item => {
             container.innerHTML += `
             <div>
-                <img src="${item.image}" width="100"
+                <img src="${item.image}" width="100">
                 <strong>${item.name}</strong>
                 - ₱${Number(item.price).toFixed(2)}
                 <button onclick="deleteItem(${item.id})">Delete</button>
@@ -34,7 +43,7 @@ function displayMenu() {
 document.getElementById("menuForm").addEventListener("submit", function(event) {
     event.preventDefault();
     const category = document.getElementById("category").value;
-    const image = document.getElementById("image").file[0];
+    const imageFile = document.getElementById("image").files[0];
 
     if (!imageFile) {
         alert("Please select an image.")
@@ -47,13 +56,16 @@ document.getElementById("menuForm").addEventListener("submit", function(event) {
         menuData[category].push({
             id: Date.now(),
             name: document.getElementById("name").value,
-            details: Number(document.getElementById("details").value),
+            details: document.getElementById("details").value,
+            price: Number(document.getElementById("price").value),
             image: reader.result
         });
         localStorage.setItem("menuData", JSON.stringify(menuData));
         document.getElementById("menuForm").reset();
-        alert("Item added!")
         displayMenu();
+        alert("Item added!")
     };
     reader.readAsDataURL(imageFile);
 });
+
+loadMenu();
