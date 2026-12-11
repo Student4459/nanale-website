@@ -40,6 +40,16 @@ function displayMenu() {
     }
 }
 
+function deleteItem(itemId) {
+    for (let category in menuData) {
+        menuData[category] = menuData[category].filter(
+            item => String(item.id) !== String(itemId)
+        );
+    }
+    localStorage.setItem("menuData", JSON.stringify(menuData));
+    displayMenu();
+}
+
 document.getElementById("menuForm").addEventListener("submit", function(event) {
     event.preventDefault();
     const category = document.getElementById("category").value;
