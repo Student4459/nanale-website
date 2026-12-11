@@ -90,24 +90,47 @@ document.getElementById("menuForm").addEventListener("submit", function(event) {
         alert("Please select an image.")
         return;
     }
-    const reader = new FileReader();
-    
-    reader.onload = function() {
-        if (!menuData[category]) menuData[category] = [];
 
-        menuData[category].push({
-            id: Date.now(),
+    function saveItem(image) {
+        const item = {
+            id: editingCategory === null
+                ? Date.now()
+                :menuData[editingCategory][editingIndex].id,
             name: document.getElementById("name").value,
             details: document.getElementById("details").value,
             price: Number(document.getElementById("price").value),
-            image: reader.result
-        });
+            image: image
+        };
+
+        if (editingCategory !== null) {
+            menuData[editingCategory].splice(editItem, 1);
+        }
+
+        if (!menuData[category]) menuData[category] = [];
+
+        menuData[category].push(item);
+
+        const wasEditing = editingCategory !== null;
+
         localStorage.setItem("menuData", JSON.stringify(menuData));
-        document.getElementById("menuForm").reset();
+        resetForm();
         displayMenu();
-        alert("Item added!")
-    };
-    reader.readAsDataURL(imageFile);
+
+        alert(wasEditing ? "Item added!" : "Item updated!");
+    }
+    if (imageFile) {
+        const reader = new FileReader();
+        
+        reader.onload = function() {
+            saveItem(reader.result);
+        };
+
+        reader.readAsDataURL(imageFile);
+    } else {
+        const oldImage = menuData[editingCategory][editingIndex].image;
+        saveItem(oldImage);
+    }
+
 });
 
 loadMenu();
