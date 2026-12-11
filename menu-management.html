@@ -30,8 +30,10 @@
                 <input type="text" id="details" placeholder="Description" required>
                 <input type="number" id="price" placeholder="Price" min="0" step="0.01" required>
                 <label for="image">Choose Menu Image</label>
-                <input type="file" id="image" accept="image/*" required>
-                <button type="submit">Add Item</button>
+                <input type="file" id="image" accept="image/*">
+
+                <button type="submit" id="submint-button">Add Item</button>
+                <button type="button" id="cancel-edit" hidden>Cancle Edit</button>
             </form>
 
             <div id="menu-container"></div>

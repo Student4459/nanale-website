@@ -1,4 +1,6 @@
 let menuData = {};
+let editingCategory = null;
+let editingIndex = null;
 
 async function loadMenu() {
     const respose = await fetch("data.json");
@@ -28,17 +30,46 @@ function displayMenu() {
     for (let category in menuData) {
         container.innerHTML += `<h3>${category}</h3>`;
 
-        menuData[category].forEach(item => {
+        menuData[category].forEach((item, index) => {
             container.innerHTML += `
             <div>
                 <img src="${item.image}" width="100">
                 <strong>${item.name}</strong>
                 - ₱${Number(item.price).toFixed(2)}
                 <button onclick="deleteItem(${item.id})">Delete</button>
+                <button onclick="editItem('${category}', ${index})">Edit</button>
             </div>`;
         });
     }
 }
+
+function editItem(category, index) {
+    const item = menuData[category][index];
+
+    document.getElementById("name").value = item.name;
+    document.getElementById("category").value = category;
+    document.getElementById("details").value = item.details;
+    document.getElementById("price").value = item.price;
+
+    editingCategory = category;
+    editingIndex = index;
+
+    document.getElementById("submit-button").textContent = "Save Changes";
+    document.getElementById("cancel-edit").hidden = false;
+
+    window.scrollTo(0, 0);
+}
+
+function resetForm() {
+    document.getElementById("menuForm").reset();
+    editingCategory = null;
+    editingIndex = null;
+
+    document.getElementById("submit-button").textContent = "Add Item";
+    document.getElementById("cancel-edit").hidden = true;
+}
+
+document.getElementById("cancel-edit").addEventListener("click", resetForm);
 
 function deleteItem(itemId) {
     for (let category in menuData) {
@@ -55,11 +86,12 @@ document.getElementById("menuForm").addEventListener("submit", function(event) {
     const category = document.getElementById("category").value;
     const imageFile = document.getElementById("image").files[0];
 
-    if (!imageFile) {
+    if (editingCategory === null && !imageFile) {
         alert("Please select an image.")
         return;
     }
     const reader = new FileReader();
+    
     reader.onload = function() {
         if (!menuData[category]) menuData[category] = [];
 
