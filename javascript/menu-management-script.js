@@ -130,7 +130,6 @@ document.getElementById("menuForm").addEventListener("submit", function(event) {
         const oldImage = menuData[editingCategory][editingIndex].image;
         saveItem(oldImage);
     }
-
 });
 
 loadMenu();
