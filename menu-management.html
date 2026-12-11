@@ -16,5 +16,22 @@
             <h1>Cozy Cafe</h1>
             <a href="admin.html">Back to Dashboard</a>
         </header>
+        <main>
+            <h2>Menu Management</h2>
+
+            <form id="menuForm">
+                <input type="text" id="name" placeholder="Item Name" required>
+                <input type="text" id="category" placeholder="Category (Meals, Snacks, Beverages)" required>
+                <input type="text" id="details" placeholder="Description" required>
+                <input type="number" id="price" placeholder="Price" min="0" step="0.01" required>
+                <label for="image">Choose Menu Image</label>
+                <input type="file" id="image" accept="image/*" required>
+                <button type="submit">Add Item</button>
+            </form>
+
+            <div id="menu-container"></div>
+        </main>
+
+        <script src="javascript/menu-management-script.js"></script>
     </body>
 </html>
