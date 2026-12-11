@@ -14,13 +14,14 @@ function toggleMenu(menuId) {
 }
 
 async function loadMenu() {
+    let menuItems;
     const savedMenu = localStorage.getItem("menuData");
         
         if (savedMenu) {
-            menuData = JSON.parse(savedMenu);
+            menuItems = JSON.parse(savedMenu);
         } else {
             const respose = await fetch("data.json");
-            menuData = await respose.json();
+            menuItems = await respose.json();
         }
 
     displayMenu(menuItems);
