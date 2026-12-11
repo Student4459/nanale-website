@@ -37,6 +37,9 @@ function displayMenu() {
                 <strong>${item.name}</strong>
                 - ₱${Number(item.price).toFixed(2)}
                 <button onclick="deleteItem(${item.id})">Delete</button>
+                <button onclick="toggleAvailability(${item.id})">
+                    ${item.available === false ? "Make Available" : "Mark Unavilable"}
+                </button>
                 <button onclick="editItem('${category}', ${index})">Edit</button>
             </div>`;
         });
@@ -81,6 +84,19 @@ function deleteItem(itemId) {
     displayMenu();
 }
 
+function toggleAvailability(itemId) {
+    for (let category in menuData) {
+        const item = menuData[category].find(item => item.id === itemId);
+
+        if (item) {
+            item.available = item.available === false ? true : false;
+            break;
+        }
+    }
+    localStorage.setItem("menuData", JSON.stringify(menuData));
+    displayMenu();
+}
+
 document.getElementById("menuForm").addEventListener("submit", function(event) {
     event.preventDefault();
     const category = document.getElementById("category").value;
@@ -99,11 +115,14 @@ document.getElementById("menuForm").addEventListener("submit", function(event) {
             name: document.getElementById("name").value,
             details: document.getElementById("details").value,
             price: Number(document.getElementById("price").value),
-            image: image
+            image: image,
+            available: editingCategory === null
+                ? true
+                : menuData[editingCategory][editingIndex].available !== false
         };
 
         if (editingCategory !== null) {
-            menuData[editingCategory].splice(editItem, 1);
+            menuData[editingCategory].splice(editingIndex, 1);
         }
 
         if (!menuData[category]) menuData[category] = [];
