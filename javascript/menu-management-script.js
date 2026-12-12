@@ -8,7 +8,7 @@ async function loadMenu() {
     if (savedMenu) {
         menuData = JSON.parse(savedMenu)
     } else {
-        const respose = await fetch("data.json");
+        const response = await fetch("data.json");
         menuData = await response.json();
 
         localStorage.setItem("menuData", JSON.stringify(menuData));
@@ -131,7 +131,7 @@ document.getElementById("menuForm").addEventListener("submit", function(event) {
         resetForm();
         displayMenu();
 
-        alert(wasEditing ? "Item added!" : "Item updated!");
+        alert(wasEditing ? "Item updated!" : "Item added!");
     }
     if (imageFile) {
         const reader = new FileReader();

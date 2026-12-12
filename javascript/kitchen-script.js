@@ -4,7 +4,7 @@ function displayOrders() {
     const orders = JSON.parse(localStorage.getItem("orders")) || [];
     container.innerHTML = "";
 
-    if (orders.innerHTML === 0) {
+    if (orders.length === 0) {
         container.textContent = "No orders yet.";
         return;
     }
