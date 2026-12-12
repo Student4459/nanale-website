@@ -34,8 +34,11 @@ function displayMenu() {
             container.innerHTML += `
             <div>
                 <img src="${item.image}" width="100">
-                <strong>${item.name}</strong>
-                - ₱${Number(item.price).toFixed(2)}
+                <div class="item-info">
+                    <strong>${item.name}</strong>
+                    <p>${item.details}</p>
+                    <strong>${Number(item.price).toFixed(2)}</strong>
+                </div>
                 <button onclick="deleteItem(${item.id})">Delete</button>
                 <button onclick="toggleAvailability(${item.id})">
                     ${item.available === false ? "Make Available" : "Mark Unavilable"}

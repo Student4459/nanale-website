@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F7F0E5;
+    color: #2D2621;
+}
+
+header {
+    background-color: #4B2E20;
+    color: #F7F0E5;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header  h1 {
+    font-size: 24px;
+}
+
+header a {
+    color: #FFFDF9;
+    text-decoration: none;
+    background: #7A4E32;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+header a:hover {
+    background: #9A6949;
+}
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+main h2 {
+    color: #4B2E20;
+    margin-bottom: 20px;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.item-info p {
+    font-size: 14px;
+    color: #7A4E32;
+}
+
+#menuForm {
+    background: #FFFDF9;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px black;
+    display: flex;
+    flex-direction: column;
+    gap:  14px;
+    margin-bottom: 35px;
+}
+
+#menuForm input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8BFA3;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#menuForm input:focus, select:focus {
+    outline: 2px solid #7A4E32;
+}
+
+#menuForm label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#menuForm button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #4B2E20;
+    color: white;
+    font-family: inherit;
+    font-weight: 50;
+    cursor: pointer;
+}
+
+#menuForm button:hover {
+    background: #7A4E32;
+}
+
+#menuForm #cancel-edit {
+    background: #888;
+}
+
+#menu-container {
+    display: grid;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#menu-container h3 {
+    grid-column: 1 / -1;
+    color: #4B2E20;
+    text-transform: capitalize;
+    border-bottom: 2px solid #D8BFA3;
+    padding-bottom: 8px;
+    margin-top: 10px;
+}
+
+#menu-container > div {
+    display: grid;
+    background: #FFFDF9;
+    padding:  15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px black;
+    grid-template-columns: 100px 1fr auto auto auto;
+    align-items: center;
+    gap: 15px;
+}
+
+#menu-container img {
+    width: 100% !important;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#menu-container strong {
+    color: #4B2E20;
+    font-size: 16px;
+}
+
+#menu-container button {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#menu-container button:nth-of-type(1) {
+    background: #A94442;
+}
+
+#menu-container button:nth-of-type(2) {
+    background: #7A4E32;
+}
+
+#menu-container button:nth-of-type(3) {
+    background: #4B2E20;
+}
+
+#menu-container button:hover {
+    opacity: 0.8;
+}
+
