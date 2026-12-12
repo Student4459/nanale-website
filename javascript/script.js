@@ -40,6 +40,8 @@ function displayMenu(menuItems) {
         container.innerHTML = "";
 
         menuItems[category].forEach(item => {
+            if (item.available === false) return;
+            
             const itemDiv = document.createElement("div");
             itemDiv.classList.add("menu-item")
 
