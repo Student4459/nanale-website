@@ -1,0 +1,38 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F7F0E5;
+    color: #2D2621;
+}
+
+main {
+    padding: 40px 8%;
+    text-align:  center;
+}
+
+main h2 {
+    color:  #7A4E32;
+    margin-bottom:  15px;
+}
+
+main p {
+    margin-bottom: 30px;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
