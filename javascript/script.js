@@ -14,23 +14,16 @@ function toggleMenu(menuId) {
 }
 
 async function loadMenu() {
-    const respose = await fetch("data.json");
-    const originalMenu = await respose.json();
-    const savedMenu = JSON.parse(localStorage.getItem("menuData")) || {};
-        
-        for (let category in savedMenu) {
-            const key = category.toLowerCase();
+    const savedMenu = localStorage.getItem("menuData");
 
-            if (!originalMenu[key]) originalMenu[key] = [];
-                
-            savedMenu[category].forEach(item => {
-                if (!originalMenu[key].some(existing => existing.id === item.id)) {
-                    originalMenu[key].push(item);
-                }
-            });
-        }
+    if (savedMenu) {
+        displayMenu(JSON.parse(savedMenu));
+    } else {
+        const response = await fetch("data.json");
+        const originalMenu = await response.json();
 
-    displayMenu(originalMenu);
+       displayMenu(originalMenu);
+    }
 }
 
 function displayMenu(menuItems) {

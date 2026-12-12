@@ -3,23 +3,16 @@ let editingCategory = null;
 let editingIndex = null;
 
 async function loadMenu() {
-    const respose = await fetch("data.json");
-    menuData = await respose.json();
+    const savedMenu = localStorage.getItem("menuData");
 
-    const savedMenu = JSON.parse(localStorage.getItem("menuData")) || {};
+    if (savedMenu) {
+        menuData = JSON.parse(savedMenu)
+    } else {
+        const respose = await fetch("data.json");
+        menuData = await response.json();
 
-    for (let category in savedMenu) {
-        const key = category.toLowerCase();
-
-        if (!menuData[key]) menuData[key] = [];
-
-        savedMenu[category].forEach(item => {
-            if (!menuData[key].some(existing => existing.id === item.id)) {
-                menuData[key].push(item);
-            }
-        });
+        localStorage.setItem("menuData", JSON.stringify(menuData));
     }
-    localStorage.setItem("menuData", JSON.stringify(menuData));
     displayMenu();
 }
 

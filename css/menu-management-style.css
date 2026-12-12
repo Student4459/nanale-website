@@ -168,3 +168,16 @@ main h2 {
     opacity: 0.8;
 }
 
+@media (max-width: 770px) {
+    #menu-container > div {
+        grid-template-columns: 75px 1fr;
+    }
+
+    #menu-container button {
+        grid-column: span 2;
+    }
+
+    #menu-container img {
+        height: 75px;
+    }
+}
