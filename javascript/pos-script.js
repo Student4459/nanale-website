@@ -30,6 +30,8 @@ function displayMenu(menuData) {
 
         menu_container.appendChild(categoryTitle);
         menuData[category].forEach(item => {
+            if (item.available === false) return;
+            
             const menuItem = document.createElement("div");
             menuItem.classList.add("pos-menu-item");
 
